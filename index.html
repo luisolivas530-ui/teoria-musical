@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Curso Completo de Teoria Musical</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f1117;--s1:#181c27;--s2:#1e2333;--s3:#252b3d;
+  --bd:#2d3450;--ac:#e8a045;--acl:#f0be7a;--acd:#7a4f1a;
+  --t1:#eef0f5;--t2:#9aa3bf;--t3:#5c6480;--gr:#22c55e;--re:#ef4444;--bl:#3b82f6
+}
+body{background:var(--bg);color:var(--t1);font-family:'Segoe UI',sans-serif;min-height:100vh}
+button{cursor:pointer;font-family:inherit;transition:filter .15s}
+button:hover{filter:brightness(1.2)}
+a{color:var(--ac);text-decoration:none}
+
+/* Layout */
+#sidebar{position:fixed;left:0;top:0;width:240px;height:100vh;background:var(--s1);border-right:1.5px solid var(--bd);overflow-y:auto;z-index:100;transition:transform .3s}
+#main{margin-left:240px;min-height:100vh;padding:0 0 60px}
+@media(max-width:700px){#sidebar{transform:translateX(-100%)}#sidebar.open{transform:none}#main{margin-left:0}#menu-btn{display:block!important}}
+
+/* Sidebar */
+.sidebar-logo{padding:20px 16px;border-bottom:1px solid var(--bd)}
+.sidebar-logo h2{font-size:15px;color:var(--ac);font-weight:700}
+.sidebar-logo p{font-size:11px;color:var(--t3);margin-top:2px}
+.sidebar-section{padding:10px 0}
+.sidebar-label{font-size:10px;color:var(--t3);font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 16px 4px}
+.nav-item{display:block;width:100%;padding:8px 16px;text-align:left;border:none;background:none;color:var(--t2);font-size:13px;border-left:3px solid transparent;transition:all .15s}
+.nav-item:hover{background:var(--s2);color:var(--t1)}
+.nav-item.active{background:var(--s2);color:var(--ac);border-left-color:var(--ac);font-weight:600}
+.nav-number{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--s3);color:var(--t3);font-size:10px;font-weight:700;text-align:center;line-height:20px;margin-right:8px}
+.nav-item.active .nav-number{background:var(--acd);color:var(--acl)}
+
+/* Header */
+.page-header{padding:32px 32px 0;border-bottom:1px solid var(--bd);padding-bottom:24px}
+.page-level{font-size:11px;letter-spacing:3px;color:var(--ac);font-weight:600;text-transform:uppercase;margin-bottom:8px}
+.page-title{font-size:28px;font-weight:900;color:var(--t1);line-height:1.2}
+.page-sub{font-size:13px;color:var(--t3);margin-top:8px;line-height:1.6}
+
+/* Sections */
+.content{padding:24px 32px}
+.panel{display:none}
+.panel.active{display:block}
+.section{background:var(--s1);border-radius:14px;padding:22px;border:1.5px solid var(--bd);margin-bottom:18px}
+.section h2{font-size:18px;font-weight:700;color:var(--t1);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section h3{font-size:15px;font-weight:600;color:var(--acl);margin-bottom:10px;margin-top:16px}
+.section p{font-size:13px;color:var(--t2);line-height:1.8;margin-bottom:10px}
+.section ul{padding-left:20px;margin-bottom:10px}
+.section ul li{font-size:13px;color:var(--t2);line-height:1.8;margin-bottom:4px}
+.highlight{background:var(--s3);border-radius:10px;padding:14px 16px;margin:12px 0;border-left:3px solid var(--ac)}
+.highlight p{margin:0;font-size:13px}
+.formula{font-family:'Courier New',monospace;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:12px 16px;margin:12px 0;font-size:13px;color:var(--acl);letter-spacing:1px}
+
+/* Note bubbles */
+.note-row{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.note{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--s2);color:var(--t2);font-size:11px;font-weight:600;border:2px solid var(--bd);font-family:'Courier New',monospace}
+.note.root{background:var(--ac);color:#fff;border-color:var(--acl)}
+.note.alt{background:var(--s3);color:var(--acl);border-color:var(--acd)}
+.note.hl{background:var(--acd);color:var(--acl);border-color:var(--ac)}
+.note-arrow{color:var(--t3);font-size:14px}
+
+/* Interval table */
+.itable{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px}
+.itable th{background:var(--s3);color:var(--ac);padding:8px 10px;text-align:left;font-weight:700;font-size:11px}
+.itable td{padding:8px 10px;border-bottom:1px solid var(--bd);color:var(--t2)}
+.itable tr:hover td{background:var(--s2)}
+.itable .mayor{color:var(--gr)}
+.itable .menor{color:var(--re)}
+.itable .justo{color:var(--bl)}
+.itable .aum{color:var(--acl)}
+
+/* Chord grid */
+.chord-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.chord-card{background:var(--s2);border-radius:10px;padding:12px;border:1.5px solid var(--bd);text-align:center}
+.chord-card .degree{font-size:18px;font-weight:800;color:var(--ac);font-family:'Courier New',monospace}
+.chord-card .chord-name{font-size:12px;color:var(--t1);font-weight:600;margin:4px 0 2px}
+.chord-card .chord-type{font-size:10px;color:var(--t3)}
+.chord-card .chord-notes{font-size:10px;color:var(--t3);margin-top:4px;font-family:'Courier New',monospace}
+.chord-card button{margin-top:6px;padding:3px 10px;border-radius:6px;border:1px solid var(--bd);background:var(--s3);color:var(--t3);font-size:12px}
+.chord-card.tonic{border-color:var(--gr)}
+.chord-card.subdominant{border-color:var(--bl)}
+.chord-card.dominant{border-color:var(--re)}
+
+/* Scale selector */
+.scale-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.scale-controls label{font-size:12px;color:var(--t3);font-weight:600}
+.sbtn{padding:6px 12px;border-radius:8px;border:1.5px solid var(--bd);background:var(--s2);color:var(--t2);font-size:12px;font-family:'Courier New',monospace}
+.sbtn.on{border-color:var(--ac);background:var(--acd);color:var(--acl)}
+
+/* Piano */
+.piano-wrap{overflow-x:auto;padding:8px 0}
+.piano{position:relative;height:120px;width:252px;margin:0}
+.wk{position:absolute;bottom:0;width:34px;height:110px;border-radius:4px;background:var(--s3);border:1.5px solid var(--bd);cursor:pointer}
+.wk.hl{background:var(--acd);border-color:var(--ac)}
+.wk.rt{background:var(--ac)}
+.bk{position:absolute;bottom:42px;width:22px;height:68px;border-radius:3px;background:#111827;border:1px solid #000;cursor:pointer;z-index:2}
+.bk.hl{background:#5a3800;border-color:var(--ac)}
+.bk.rt{background:var(--ac)}
+.klbl{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);font-size:7px;color:var(--t3);pointer-events:none;white-space:nowrap}
+.wk.hl .klbl,.wk.rt .klbl{color:var(--acl)}
+
+/* Circle */
+.circle-info-panel{margin-top:14px;background:var(--s2);border-radius:12px;padding:14px 16px;border:1.5px solid var(--bd)}
+.info-row{display:flex;gap:8px;margin-bottom:8px;font-size:12px;align-items:flex-start}
+.info-icon{flex-shrink:0}
+.info-label{color:var(--t3);font-weight:600}
+.info-val{color:var(--t2)}
+
+/* Progression */
+.prog-card{background:var(--s2);border-radius:12px;padding:16px;border:1.5px solid var(--bd);margin-bottom:12px}
+.prog-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.prog-name{font-size:15px;font-weight:700;color:var(--t1)}
+.prog-roman{font-size:11px;color:var(--ac);font-family:'Courier New',monospace}
+.prog-desc{font-size:12px;color:var(--t3);line-height:1.6;margin-bottom:10px}
+.prog-chords{display:flex;gap:8px;flex-wrap:wrap}
+.prog-chord{background:var(--s1);border-radius:8px;padding:8px 12px;border:1px solid var(--bd);text-align:center;min-width:52px}
+.prog-chord-name{font-size:13px;font-weight:800;color:var(--ac);font-family:'Courier New',monospace}
+.prog-chord-sym{font-size:10px;color:var(--t3)}
+.prog-play-btn{margin-left:auto;padding:5px 14px;border-radius:8px;border:1.5px solid var(--bd);background:var(--s3);color:var(--t2);font-size:13px;font-weight:700}
+.prog-play-btn.playing{border-color:var(--ac);background:var(--acd);color:var(--acl)}
+
+/* Tags */
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:600;margin-right:4px}
+.tag-mayor{background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.3)}
+.tag-menor{background:rgba(239,68,68,.15);color:#ef4444;border:1px solid rgba(239,68,68,.3)}
+.tag-dom{background:rgba(255,165,0,.15);color:#f97316;border:1px solid rgba(255,165,0,.3)}
+.tag-dim{background:rgba(139,92,246,.15);color:#a78bfa;border:1px solid rgba(139,92,246,.3)}
+
+/* Quiz */
+.quiz-box{background:var(--s2);border-radius:12px;padding:20px;border:1.5px solid var(--bd);margin-top:16px}
+.quiz-question{font-size:15px;font-weight:700;color:var(--t1);margin-bottom:16px}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.quiz-opt{padding:10px 14px;border-radius:10px;border:1.5px solid var(--bd);background:var(--s3);color:var(--t2);font-size:13px;font-weight:500}
+.quiz-opt.correct{border-color:var(--gr);background:rgba(34,197,94,.15);color:var(--gr)}
+.quiz-opt.wrong{border-color:var(--re);background:rgba(239,68,68,.15);color:var(--re)}
+.quiz-result{font-size:13px;color:var(--t3);margin-top:8px;min-height:20px}
+
+/* Tabs for sub-sections */
+.subtabs{display:flex;gap:0;margin-bottom:18px;border-radius:10px;overflow:hidden;border:1.5px solid var(--bd)}
+.subtab{flex:1;padding:9px 8px;border:none;background:var(--s1);color:var(--t3);font-size:12px;font-weight:500;border-right:1px solid var(--bd)}
+.subtab.on{background:var(--s3);color:var(--ac);font-weight:700}
+
+/* Play btn */
+.play-btn{padding:8px 18px;border-radius:10px;border:1.5px solid var(--ac);background:var(--acd);color:var(--acl);font-weight:700;font-size:13px}
+
+/* Mobile menu */
+#menu-btn{display:none;position:fixed;top:12px;right:12px;z-index:200;padding:8px 14px;border-radius:8px;border:1.5px solid var(--bd);background:var(--s1);color:var(--t1);font-size:13px;font-weight:700}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99}
+#overlay.show{display:block}
+
+.cadence-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0;font-size:12px}
+.cadence-chord{padding:4px 10px;border-radius:6px;border:1px solid var(--bd);background:var(--s3);color:var(--t2);font-family:'Courier New',monospace;font-size:12px}
+.cadence-arrow{color:var(--ac);font-size:16px}
+.cadence-result{padding:4px 10px;border-radius:6px;border:1px solid var(--gr);background:rgba(34,197,94,.12);color:var(--gr);font-family:'Courier New',monospace;font-size:12px}
+
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0}
+.mode-card{background:var(--s2);border-radius:10px;padding:14px;border:1.5px solid var(--bd)}
+.mode-card h4{font-size:14px;font-weight:700;color:var(--acl);margin-bottom:6px}
+.mode-card p{font-size:11px;color:var(--t3);margin:0;line-height:1.6}
+.mode-card .mode-pattern{font-family:'Courier New',monospace;font-size:10px;color:var(--t3);margin-top:6px}
+
+.back-to-top{position:fixed;bottom:20px;right:20px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--bd);background:var(--s1);color:var(--t3);font-size:12px;font-weight:600;z-index:50}
+</style>
+</head>
+<body>
+
+<button id="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+<div id="overlay" onclick="toggleMenu()"></div>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="sidebar-logo">
+    <h2>🎵 Teoria Musical</h2>
+    <p>Curso Completo — By LOB </p>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Herramientas</div>
+    <button class="nav-item active" onclick="showPanel('escalas')"><span class="nav-number">🎹</span>Escalas Interactivas</button>
+    <button class="nav-item" onclick="showPanel('circulo')"><span class="nav-number">⭕</span>Circulo de Quintas</button>
+    <button class="nav-item" onclick="showPanel('acordes')"><span class="nav-number">🎸</span>Acordes</button>
+    <button class="nav-item" onclick="showPanel('progresiones')"><span class="nav-number">🎶</span>Progresiones</button>
+    <button class="nav-item" onclick="showPanel('quiz')"><span class="nav-number">❓</span>Quiz</button>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Teoria — Niveles</div>
+    <button class="nav-item" onclick="showPanel('n1')"><span class="nav-number">1</span>Sonido y Notas</button>
+    <button class="nav-item" onclick="showPanel('n2')"><span class="nav-number">2</span>Ritmo y Alteraciones</button>
+    <button class="nav-item" onclick="showPanel('n3')"><span class="nav-number">3</span>Expresion y Adornos</button>
+    <button class="nav-item" onclick="showPanel('n4')"><span class="nav-number">4</span>Escalas</button>
+    <button class="nav-item" onclick="showPanel('n5')"><span class="nav-number">5</span>Intervalos y Acordes</button>
+    <button class="nav-item" onclick="showPanel('n6')"><span class="nav-number">6</span>Campo Armonico Mayor</button>
+    <button class="nav-item" onclick="showPanel('n7')"><span class="nav-number">7</span>Campo Armonico Menor</button>
+    <button class="nav-item" onclick="showPanel('n8')"><span class="nav-number">8</span>Armonia Avanzada</button>
+    <button class="nav-item" onclick="showPanel('n9')"><span class="nav-number">9</span>Modos e Improvisacion</button>
+    <button class="nav-item" onclick="showPanel('n10')"><span class="nav-number">10</span>Arreglo y Modulacion</button>
+  </div>
+</div>
+
+<div id="main">
+
+<!-- ████████ ESCALAS ████████ -->
+<div id="p-escalas" class="panel active">
+  <div class="page-header">
+    <div class="page-level">Herramienta Interactiva</div>
+    <div class="page-title">Escalas Mayores y Menores</div>
+    <div class="page-sub">Selecciona una nota raiz y el tipo de escala para ver sus notas, estructura y escucharla.</div>
+  </div>
+  <div class="content">
+    <div class="scale-controls">
+      <span style="font-size:12px;color:var(--t3);font-weight:600">Nota raiz:</span>
+      <div id="note-btns" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+      <span style="font-size:12px;color:var(--t3);font-weight:600;margin-left:8px">Tipo:</span>
+      <button class="sbtn on" id="btn-maj" onclick="setType('major')">Mayor</button>
+      <button class="sbtn" id="btn-min" onclick="setType('minor')">Menor Natural</button>
+      <button class="sbtn" id="btn-harm" onclick="setType('harmonic')">Menor Armonica</button>
+      <button class="sbtn" id="btn-mel" onclick="setType('melodic')">Menor Melodica</button>
+    </div>
+
+    <div class="section">
+      <h2>🎼 <span id="scale-title">Escala de Do Mayor</span></h2>
+      <p id="scale-desc"></p>
+      <div class="formula" id="scale-formula"></div>
+      <div class="note-row" id="scale-notes"></div>
+      <button class="play-btn" style="margin-top:10px" onclick="playScale()">▶ Escuchar escala</button>
+    </div>
+
+    <div class="section">
+      <h3 style="margin-top:0">Piano — Notas de la escala</h3>
+      <p style="font-size:12px;color:var(--t3);margin-bottom:12px">Las teclas doradas pertenecen a la escala. Toca cualquier tecla para escucharla.</p>
+      <div class="piano-wrap"><div class="piano" id="piano"></div></div>
+    </div>
+
+    <div class="section">
+      <h3 style="margin-top:0">¿Como se construye?</h3>
+      <div id="scale-construction"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ CIRCULO ████████ -->
+<div id="p-circulo" class="panel">
+  <div class="page-header">
+    <div class="page-level">Herramienta Interactiva</div>
+    <div class="page-title">Circulo de Quintas</div>
+    <div class="page-sub">Toca cualquier tonalidad para ver su informacion completa: armadura, relativa menor, vecinas y caracter.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <svg id="circle-svg" viewBox="0 0 340 340" style="width:100%;max-width:340px;display:block;margin:0 auto;cursor:pointer"></svg>
+      <div id="circle-info" class="circle-info-panel" style="display:none"></div>
+    </div>
+    <div class="section">
+      <h2>¿Para que sirve el Circulo de Quintas?</h2>
+      <h3>Tonalidades vecinas</h3>
+      <p>Las notas adyacentes en el circulo comparten casi todas sus notas — solo difieren en una. Esto hace que modular entre ellas suene natural y fluido.</p>
+      <h3>Armaduras de clave</h3>
+      <p>A medida que avanzas en sentido horario (quintas ascendentes: Do→Sol→Re→La...) se agrega un sostenido por tonalidad. En sentido antihorario (quintas descendentes: Do→Fa→Sib...) se agrega un bemol.</p>
+      <h3>Escalas relativas</h3>
+      <p>Cada tonalidad mayor comparte exactamente las mismas notas con su relativa menor. La relativa menor esta una tercera menor abajo de la mayor. Do Mayor y La menor usan las mismas 7 notas.</p>
+      <h3>Progresiones naturales</h3>
+      <p>El movimiento I→IV→V→I es el mas natural porque utiliza los tres grados principales que estan a distancias de quinta entre si.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ ACORDES ████████ -->
+<div id="p-acordes" class="panel">
+  <div class="page-header">
+    <div class="page-level">Herramienta Interactiva</div>
+    <div class="page-title">Campo Armonico</div>
+    <div class="page-sub">Los 7 acordes que se forman naturalmente sobre cada nota de la escala elegida.</div>
+  </div>
+  <div class="content">
+    <div class="scale-controls">
+      <span style="font-size:12px;color:var(--t3);font-weight:600">Tonalidad:</span>
+      <div id="note-btns2" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+      <button class="sbtn on" id="btn-maj2" onclick="setType2('major')">Mayor</button>
+      <button class="sbtn" id="btn-min2" onclick="setType2('minor')">Menor</button>
+    </div>
+    <div class="section">
+      <h2>🎸 <span id="chords-title">Campo Armonico de Do Mayor</span></h2>
+      <p id="chords-intro"></p>
+      <div class="chord-grid" id="chords-grid"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px">
+        <span><span class="tag tag-mayor">■</span> Tonica (I)</span>
+        <span><span class="tag tag-menor">■</span> Subdominante (IV)</span>
+        <span><span class="tag tag-dom">■</span> Dominante (V)</span>
+        <span><span class="tag tag-dim">■</span> Otros grados</span>
+      </div>
+    </div>
+    <div class="section">
+      <h2>Funciones Armonicas</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:4px">
+        <div style="background:rgba(34,197,94,.1);border:1.5px solid rgba(34,197,94,.3);border-radius:10px;padding:14px">
+          <div style="font-size:13px;font-weight:700;color:#22c55e;margin-bottom:6px">TONICA (I grado)</div>
+          <p style="font-size:12px;color:var(--t2);margin:0;line-height:1.6">Estabilidad. Es el centro tonal, el "hogar". La musica descansa en ella.</p>
+        </div>
+        <div style="background:rgba(59,130,246,.1);border:1.5px solid rgba(59,130,246,.3);border-radius:10px;padding:14px">
+          <div style="font-size:13px;font-weight:700;color:#3b82f6;margin-bottom:6px">SUBDOMINANTE (IV grado)</div>
+          <p style="font-size:12px;color:var(--t2);margin:0;line-height:1.6">Semiestabilidad. Puede resolver o no. Genera movimiento suave.</p>
+        </div>
+        <div style="background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);border-radius:10px;padding:14px">
+          <div style="font-size:13px;font-weight:700;color:#ef4444;margin-bottom:6px">DOMINANTE (V grado)</div>
+          <p style="font-size:12px;color:var(--t2);margin:0;line-height:1.6">Tension. Necesita resolver en la tonica. Contiene el tritono.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ PROGRESIONES ████████ -->
+<div id="p-progresiones" class="panel">
+  <div class="page-header">
+    <div class="page-level">Herramienta Interactiva</div>
+    <div class="page-title">Progresiones de Acordes</div>
+    <div class="page-sub">Las progresiones mas usadas en la musica, con los acordes reales segun tu tonalidad.</div>
+  </div>
+  <div class="content">
+    <div class="scale-controls">
+      <span style="font-size:12px;color:var(--t3);font-weight:600">Tonalidad:</span>
+      <div id="note-btns3" style="display:flex;gap:5px;flex-wrap:wrap"></div>
+      <button class="sbtn on" id="btn-maj3" onclick="setType3('major')">Mayor</button>
+      <button class="sbtn" id="btn-min3" onclick="setType3('minor')">Menor</button>
+    </div>
+    <div id="progs-list"></div>
+  </div>
+</div>
+
+<!-- ████████ QUIZ ████████ -->
+<div id="p-quiz" class="panel">
+  <div class="page-header">
+    <div class="page-level">Practica</div>
+    <div class="page-title">Quiz de Teoria Musical</div>
+    <div class="page-sub">Pon a prueba tus conocimientos. Puntaje: <span id="quiz-score" style="color:var(--ac);font-weight:700">0/0</span></div>
+  </div>
+  <div class="content">
+    <div class="quiz-box">
+      <div class="quiz-question" id="quiz-q">Cargando pregunta...</div>
+      <div class="quiz-options" id="quiz-opts"></div>
+      <div class="quiz-result" id="quiz-result"></div>
+      <button class="play-btn" onclick="nextQuestion()" style="margin-top:10px">Siguiente pregunta →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 1 ████████ -->
+<div id="p-n1" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel I</div>
+    <div class="page-title">Sonido, Notas y Lectura Musical</div>
+    <div class="page-sub">Las bases de la teoria: como se produce el sonido, las notas y como se escriben en el pentagrama.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>🔊 Sonido y Ruido</h2>
+      <p>El sonido se produce cuando algo vibra (cuerpo sonoro), algo lo transmite (el aire, agua o solido) y algo lo recibe (el oido). Sin medio de transmision no hay sonido — por eso en el vacío del espacio no hay explosiones.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0">
+        <div style="background:rgba(34,197,94,.1);border:1.5px solid rgba(34,197,94,.3);border-radius:10px;padding:14px">
+          <div style="font-size:13px;font-weight:700;color:#22c55e;margin-bottom:6px">Sonido Musical</div>
+          <p style="font-size:12px;color:var(--t2);margin:0;line-height:1.6">Onda sinusoidal regular. Instrumentos musicales. Tiene altura definida.</p>
+        </div>
+        <div style="background:rgba(239,68,68,.1);border:1.5px solid rgba(239,68,68,.3);border-radius:10px;padding:14px">
+          <div style="font-size:13px;font-weight:700;color:#ef4444;margin-bottom:6px">Ruido</div>
+          <p style="font-size:12px;color:var(--t2);margin:0;line-height:1.6">Onda irregular con muchos picos. Motor, golpes. Sin altura definida.</p>
+        </div>
+      </div>
+      <h3>4 Propiedades del Sonido</h3>
+      <ul>
+        <li><strong style="color:var(--acl)">Altura:</strong> Si el sonido es agudo, medio o grave. Determina la afinacion.</li>
+        <li><strong style="color:var(--acl)">Duracion:</strong> El tiempo que se mantiene el sonido.</li>
+        <li><strong style="color:var(--acl)">Intensidad:</strong> El volumen. Un sonido puede ser debil o fuerte.</li>
+        <li><strong style="color:var(--acl)">Timbre:</strong> El "color" del sonido. Por que suena diferente un violin a una guitarra.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>🎵 Los 12 Sonidos</h2>
+      <p>La musica occidental usa 12 sonidos (7 naturales + 5 alterados). Cada repeticion de los 12 se llama <strong style="color:var(--acl)">octava</strong>.</p>
+      <div class="note-row">
+        <div class="note root">Do</div><div class="note-arrow">→</div>
+        <div class="note">Re</div><div class="note-arrow">→</div>
+        <div class="note">Mi</div><div class="note-arrow">→</div>
+        <div class="note">Fa</div><div class="note-arrow">→</div>
+        <div class="note">Sol</div><div class="note-arrow">→</div>
+        <div class="note">La</div><div class="note-arrow">→</div>
+        <div class="note">Si</div><div class="note-arrow">→</div>
+        <div class="note root">Do</div>
+      </div>
+      <p style="margin-top:8px">Notas alteradas: <span style="font-family:'Courier New',monospace;color:var(--acl)">Do#/Reb — Re#/Mib — Fa#/Solb — Sol#/Lab — La#/Sib</span></p>
+    </div>
+    <div class="section">
+      <h2>📏 Duracion: Las Figuras</h2>
+      <p>Las figuras determinan la duracion de los sonidos, de mayor a menor valor:</p>
+      <div class="formula">REDONDA → BLANCA → NEGRA → CORCHEA → SEMICORCHEA → FUSA → SEMIFUSA</div>
+      <p>Cada figura vale la mitad de la anterior y el doble de la siguiente. La negra es la unidad de tiempo mas comun.</p>
+      <div class="highlight"><p>💡 <strong>Puntillo:</strong> Un punto a la derecha de la nota aumenta su valor a la mitad. Una negra con puntillo = negra + corchea.</p></div>
+    </div>
+    <div class="section">
+      <h2>⏱ Formula de Compas</h2>
+      <p>Son dos numeros al inicio del pentagrama. El <strong style="color:var(--acl)">numero superior</strong> indica cuantos tiempos hay en cada compas. El <strong style="color:var(--acl)">numero inferior</strong> indica que figura vale un tiempo.</p>
+      <table class="itable">
+        <tr><th>Formula</th><th>Tiempos</th><th>Figura de tiempo</th><th>Tipo</th></tr>
+        <tr><td>4/4</td><td>4</td><td>Negra</td><td>Binario (mas comun)</td></tr>
+        <tr><td>3/4</td><td>3</td><td>Negra</td><td>Ternario (vals)</td></tr>
+        <tr><td>2/4</td><td>2</td><td>Negra</td><td>Binario</td></tr>
+        <tr><td>6/8</td><td>2 (div. ternaria)</td><td>Negra con puntillo</td><td>Compuesto binario</td></tr>
+        <tr><td>5/4</td><td>5 (3+2 o 2+3)</td><td>Negra</td><td>Amalgama (Mision Imposible)</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>🎼 Los Tres Elementos de la Musica</h2>
+      <ul>
+        <li><strong style="color:var(--acl)">Melodia:</strong> Notas tocadas sucesivamente. Lo que cantamos o tarareamos. Instrumentos melodicos: flauta, saxo.</li>
+        <li><strong style="color:var(--acl)">Armonia:</strong> Notas tocadas simultaneamente. Crea climas y emociones. Instrumentos armonicos: piano, guitarra.</li>
+        <li><strong style="color:var(--acl)">Ritmo:</strong> Pulso constante y regular. El pie que marcamos. Puede ser binario o ternario.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 2 ████████ -->
+<div id="p-n2" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel II</div>
+    <div class="page-title">Ritmo, Tonos, Semitonos y Alteraciones</div>
+    <div class="page-sub">Las estructuras fundamentales para ordenar la musica y las distancias entre notas.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>📏 Tonos y Semitonos</h2>
+      <p>Son las distancias basicas entre notas. El <strong style="color:var(--acl)">semitono</strong> es la menor distancia posible. El <strong style="color:var(--acl)">tono</strong> equivale a dos semitonos.</p>
+      <div class="highlight"><p>⚠️ Las unicas notas naturales separadas por semitono son: <strong>Mi–Fa</strong> y <strong>Si–Do</strong>. Todas las demas estan separadas por un tono.</p></div>
+      <div class="note-row" style="margin-top:14px">
+        <div class="note root">Do</div><div class="note-arrow" style="font-size:10px;color:var(--gr)">1T</div>
+        <div class="note">Re</div><div class="note-arrow" style="font-size:10px;color:var(--gr)">1T</div>
+        <div class="note">Mi</div><div class="note-arrow" style="font-size:10px;color:var(--re)">½T</div>
+        <div class="note">Fa</div><div class="note-arrow" style="font-size:10px;color:var(--gr)">1T</div>
+        <div class="note">Sol</div><div class="note-arrow" style="font-size:10px;color:var(--gr)">1T</div>
+        <div class="note">La</div><div class="note-arrow" style="font-size:10px;color:var(--gr)">1T</div>
+        <div class="note">Si</div><div class="note-arrow" style="font-size:10px;color:var(--re)">½T</div>
+        <div class="note root">Do</div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>♭♯ Las 5 Alteraciones</h2>
+      <table class="itable">
+        <tr><th>Signo</th><th>Nombre</th><th>Efecto</th></tr>
+        <tr><td style="font-size:16px;color:var(--acl)">#</td><td>Sostenido</td><td>Sube la nota 1 semitono</td></tr>
+        <tr><td style="font-size:16px;color:var(--acl)">x</td><td>Doble sostenido</td><td>Sube la nota 2 semitonos (1 tono)</td></tr>
+        <tr><td style="font-size:16px;color:var(--acl)">♭</td><td>Bemol</td><td>Baja la nota 1 semitono</td></tr>
+        <tr><td style="font-size:16px;color:var(--acl)">♭♭</td><td>Doble bemol</td><td>Baja la nota 2 semitonos (1 tono)</td></tr>
+        <tr><td style="font-size:16px;color:var(--acl)">♮</td><td>Becuadro</td><td>Anula alteraciones anteriores</td></tr>
+      </table>
+      <h3>Tipos de alteraciones</h3>
+      <ul>
+        <li><strong style="color:var(--acl)">Propias (armadura de clave):</strong> Al inicio del pentagrama. Afectan a todas las notas del tema.</li>
+        <li><strong style="color:var(--acl)">Accidentales:</strong> Dentro de un compas. Solo afectan ese compas.</li>
+        <li><strong style="color:var(--acl)">De precaucion:</strong> Entre parentesis. Ayudan a evitar errores de lectura.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>🥁 Sincopa y Contratiempo</h2>
+      <p><strong style="color:var(--acl)">Sincopa:</strong> Una nota empieza en tiempo DEBIL y se prolonga sobre el tiempo FUERTE. El ataque esta en el debil. Muy usada en jazz, bossa nova, musica latinoamericana.</p>
+      <p><strong style="color:var(--acl)">Contratiempo:</strong> Igual que la sincopa, acentua el tiempo debil, pero NO se prolonga al fuerte. Combinado con la sincopa enriquece mucho los temas.</p>
+      <div class="highlight"><p>💡 Sin sincopa ni contratiempo, la musica suena mas "cuadrada". Los generos ricos ritmicamente como el jazz y el latin los usan constantemente.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 3 ████████ -->
+<div id="p-n3" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel III</div>
+    <div class="page-title">Expresion, Dinamica y Adornos</div>
+    <div class="page-sub">Como interpretar las indicaciones de intensidad, velocidad y ornamentacion.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>🔉 Matices (Intensidad)</h2>
+      <table class="itable">
+        <tr><th>Simbolo</th><th>Nombre</th><th>Significado</th></tr>
+        <tr><td style="color:var(--acl);font-style:italic">pp</td><td>Pianissimo</td><td>Muy suave</td></tr>
+        <tr><td style="color:var(--acl);font-style:italic">p</td><td>Piano</td><td>Suave</td></tr>
+        <tr><td style="color:var(--acl);font-style:italic">mp</td><td>Mezzo piano</td><td>Medio suave</td></tr>
+        <tr><td style="color:var(--acl);font-style:italic">mf</td><td>Mezzo forte</td><td>Medio fuerte</td></tr>
+        <tr><td style="color:var(--acl);font-style:italic">f</td><td>Forte</td><td>Fuerte</td></tr>
+        <tr><td style="color:var(--acl);font-style:italic">ff</td><td>Fortissimo</td><td>Muy fuerte</td></tr>
+        <tr><td style="color:var(--acl);font-style:italic">cresc.</td><td>Crescendo</td><td>Aumentando gradualmente el volumen</td></tr>
+        <tr><td style="color:var(--acl);font-style:italic">dim.</td><td>Diminuendo</td><td>Disminuyendo gradualmente el volumen</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>⚡ Articulacion</h2>
+      <table class="itable">
+        <tr><th>Termino</th><th>Efecto</th></tr>
+        <tr><td style="color:var(--acl)">Staccato / Picado</td><td>Acorta la duracion de cada nota. Notas separadas.</td></tr>
+        <tr><td style="color:var(--acl)">Legato / Ligado</td><td>Todas las notas unidas sin separacion.</td></tr>
+        <tr><td style="color:var(--acl)">Portato</td><td>Se apoya en cada nota destacandola.</td></tr>
+        <tr><td style="color:var(--acl)">Acentuado</td><td>Se destaca la nota con un ataque mas fuerte.</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>⏩ Indicaciones de Velocidad</h2>
+      <table class="itable">
+        <tr><th>Termino</th><th>Significado</th></tr>
+        <tr><td style="color:var(--acl)">Lento</td><td>Movimiento muy lento</td></tr>
+        <tr><td style="color:var(--acl)">Adagio</td><td>Movimiento lento</td></tr>
+        <tr><td style="color:var(--acl)">Moderato</td><td>Velocidad media</td></tr>
+        <tr><td style="color:var(--acl)">Allegro</td><td>Movimiento rapido</td></tr>
+        <tr><td style="color:var(--acl)">Presto</td><td>Movimiento muy rapido</td></tr>
+        <tr><td style="color:var(--acl)">Accelerando (accel.)</td><td>Aumentar gradualmente la velocidad</td></tr>
+        <tr><td style="color:var(--acl)">Rallentando (rall.)</td><td>Disminuir gradualmente la velocidad</td></tr>
+      </table>
+      <div class="highlight"><p>💡 <strong>Metronomo:</strong> Aparato que marca con exactitud la velocidad. Va de 40 a 208 pulsos por minuto. Ejemplo: ♩=120 significa 120 negras por minuto.</p></div>
+    </div>
+    <div class="section">
+      <h2>🎻 Adornos Principales</h2>
+      <ul>
+        <li><strong style="color:var(--acl)">Apoyatura:</strong> Notas pequenas antes de la principal, un grado arriba o abajo. Se acentua la nota principal.</li>
+        <li><strong style="color:var(--acl)">Mordente:</strong> Notas en grados conjuntos. Superior (sube) o inferior (baja). Se acentua la primera nota.</li>
+        <li><strong style="color:var(--acl)">Grupeto:</strong> Grupo de 3-5 notas que adornan la principal. Puede escribirse con semicorcheas o con signo.</li>
+        <li><strong style="color:var(--acl)">Trino:</strong> Repeticion muy rapida y alternada de dos notas (a tono o semitono). Se indica con "tr". Se ejecuta lo mas rapido posible.</li>
+        <li><strong style="color:var(--acl)">Cadencia (fermata):</strong> Grupo libre de notas sin orden fijo. Se ejecuta libremente "ad libitum".</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 4 ████████ -->
+<div id="p-n4" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel IV</div>
+    <div class="page-title">Escalas — La Base de la Armonia</div>
+    <div class="page-sub">Tipos de escalas, sus patrones de tonos y semitonos, y como construirlas en cualquier tonalidad.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>🎼 ¿Que es una Escala?</h2>
+      <p>Una escala es un grupo de notas que siguen el orden natural de los sonidos. La mayoria usa 7 notas mas la repeticion de la primera (octava). Cada tipo tiene un patron de tonos y semitonos que la caracteriza.</p>
+      <div class="highlight"><p>💡 En la construccion de una escala no pueden faltar notas ni haber notas repetidas. Los tres grados mas importantes son: <strong>TONICA (I)</strong>, <strong>SUBDOMINANTE (IV)</strong> y <strong>DOMINANTE (V)</strong>.</p></div>
+    </div>
+    <div class="section">
+      <h2>☀️ Escala Mayor</h2>
+      <div class="formula">T — T — ST — T — T — T — ST</div>
+      <p>(T = Tono, ST = Semitono)</p>
+      <p>Sonido brillante y alegre. La escala de Do Mayor es la unica sin alteraciones. Para las demas hay que agregar sostenidos o bemoles siguiendo el circulo de quintas.</p>
+      <h3>Escalas con Sostenidos (quintas ascendentes)</h3>
+      <div class="formula">Do → Sol(1#) → Re(2#) → La(3#) → Mi(4#) → Si(5#) → Fa#(6#) → Do#(7#)</div>
+      <h3>Escalas con Bemoles (quintas descendentes)</h3>
+      <div class="formula">Do → Fa(1♭) → Si♭(2♭) → Mi♭(3♭) → La♭(4♭) → Re♭(5♭) → Sol♭(6♭) → Do♭(7♭)</div>
+    </div>
+    <div class="section">
+      <h2>🌙 Escalas Menores</h2>
+      <p>Hay tres tipos. Se construyen igual que la mayor pero con diferente patron.</p>
+      <h3>Menor Natural (o Antigua)</h3>
+      <div class="formula">T — ST — T — T — ST — T — T</div>
+      <p>La unica menor sin alteraciones es La menor. Sonido oscuro y emotivo. Base de las demas menores.</p>
+      <h3>Menor Armonica</h3>
+      <div class="formula">T — ST — T — T — ST — T½ — ST</div>
+      <p>El 7mo grado ascendido crea una distancia de tono y medio (caracteristica arabe). Es la mas usada en armonia porque tiene dominante con tritono.</p>
+      <h3>Menor Melodica</h3>
+      <div class="formula">Subiendo: T — ST — T — T — T — T — ST</div>
+      <div class="formula">Bajando: T — T — ST — T — T — ST — T (= menor natural)</div>
+      <p>Tiene 6to y 7mo grado ascendidos al subir. Al bajar vuelve a la menor natural.</p>
+    </div>
+    <div class="section">
+      <h2>🔗 Escalas Relativas</h2>
+      <p>Cada armadura de clave puede representar DOS escalas: una mayor y una menor. Estan separadas por una tercera menor. Tienen exactamente las mismas notas.</p>
+      <div class="highlight"><p>💡 <strong>Do Mayor</strong> y <strong>La menor</strong> son relativas: usan las mismas 7 notas (Do Re Mi Fa Sol La Si). La relativa menor siempre esta 3 semitonos abajo de la mayor.</p></div>
+      <table class="itable">
+        <tr><th>Mayor</th><th>Alteraciones</th><th>Relativa Menor</th></tr>
+        <tr><td>Do</td><td>Ninguna</td><td>La m</td></tr>
+        <tr><td>Sol</td><td>Fa#</td><td>Mi m</td></tr>
+        <tr><td>Re</td><td>Fa# Do#</td><td>Si m</td></tr>
+        <tr><td>La</td><td>3 sostenidos</td><td>Fa# m</td></tr>
+        <tr><td>Mi</td><td>4 sostenidos</td><td>Do# m</td></tr>
+        <tr><td>Fa</td><td>Si♭</td><td>Re m</td></tr>
+        <tr><td>Si♭</td><td>Si♭ Mi♭</td><td>Sol m</td></tr>
+        <tr><td>Mi♭</td><td>3 bemoles</td><td>Do m</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>🎸 Escala Pentatonica</h2>
+      <p>Formada por 5 sonidos (omite el 4to y 7mo grado de la mayor). Muy usada en blues, rock y jazz por su gran sonoridad sobre varios acordes.</p>
+      <div class="formula">Pentatonica Mayor: grados I — II — III — V — VI</div>
+      <div class="formula">Pentatonica Menor: grados I — III♭ — IV — V — VII♭</div>
+      <h2 style="margin-top:16px">🌈 Escala Cromatica</h2>
+      <p>Los 12 sonidos separados por semitonos. Al ascender usa sostenidos, al descender usa bemoles. Se usa en pasajes melodicos de gran expresividad.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 5 ████████ -->
+<div id="p-n5" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel V</div>
+    <div class="page-title">Intervalos y Acordes</div>
+    <div class="page-sub">Las distancias entre notas y como se forman los diferentes tipos de acordes.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>📐 Intervalos</h2>
+      <p>Un intervalo es la distancia entre dos sonidos. Se nombra con el numero de notas que hay entre las dos, y se clasifica segun la suma de tonos y semitonos.</p>
+      <table class="itable">
+        <tr><th>Intervalo</th><th>Distancia</th><th>Tipo</th></tr>
+        <tr><td>2da menor</td><td>½ tono</td><td class="menor">Menor</td></tr>
+        <tr><td>2da mayor</td><td>1 tono</td><td class="mayor">Mayor</td></tr>
+        <tr><td>3ra menor</td><td>1½ tono</td><td class="menor">Menor</td></tr>
+        <tr><td>3ra mayor</td><td>2 tonos</td><td class="mayor">Mayor</td></tr>
+        <tr><td>4ta justa</td><td>2½ tonos</td><td class="justo">Justo</td></tr>
+        <tr><td>4ta aumentada / 5ta disminuida</td><td>3 tonos</td><td class="aum">Tritono</td></tr>
+        <tr><td>5ta justa</td><td>3½ tonos</td><td class="justo">Justo</td></tr>
+        <tr><td>6ta menor</td><td>4 tonos</td><td class="menor">Menor</td></tr>
+        <tr><td>6ta mayor</td><td>4½ tonos</td><td class="mayor">Mayor</td></tr>
+        <tr><td>7ma menor</td><td>5 tonos</td><td class="menor">Menor</td></tr>
+        <tr><td>7ma mayor</td><td>5½ tonos</td><td class="mayor">Mayor</td></tr>
+        <tr><td>8va justa</td><td>6 tonos</td><td class="justo">Justo</td></tr>
+      </table>
+      <div class="highlight"><p>💡 <strong>Truco:</strong> En una escala mayor, los intervalos desde la tonica son siempre MAYORES (2da, 3ra, 6ta, 7ma) o JUSTOS (4ta, 5ta, 8va). Nunca menores ni aumentados.</p></div>
+    </div>
+    <div class="section">
+      <h2>🎸 Triadas</h2>
+      <p>Acordes de tres sonidos separados por terceras. Hay cuatro tipos:</p>
+      <div class="chord-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+        <div class="chord-card" style="border-color:var(--gr)">
+          <div class="degree">Mayor</div>
+          <div class="chord-type" style="color:var(--t2);margin-top:4px">3ra Mayor + 5ta Justa</div>
+          <div class="chord-notes">Ej: Do-Mi-Sol</div>
+        </div>
+        <div class="chord-card" style="border-color:var(--re)">
+          <div class="degree" style="color:var(--re)">Menor</div>
+          <div class="chord-type" style="color:var(--t2);margin-top:4px">3ra Menor + 5ta Justa</div>
+          <div class="chord-notes">Ej: La-Do-Mi</div>
+        </div>
+        <div class="chord-card" style="border-color:var(--acl)">
+          <div class="degree" style="color:var(--acl)">Aum.</div>
+          <div class="chord-type" style="color:var(--t2);margin-top:4px">3ra Mayor + 5ta Aumentada</div>
+          <div class="chord-notes">Ej: Do-Mi-Sol#</div>
+        </div>
+        <div class="chord-card" style="border-color:var(--bl)">
+          <div class="degree" style="color:var(--bl)">Dism.</div>
+          <div class="chord-type" style="color:var(--t2);margin-top:4px">3ra Menor + 5ta Disminuida</div>
+          <div class="chord-notes">Ej: Si-Re-Fa</div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <h2>🎹 Acordes con Septima</h2>
+      <p>Acordes de cuatro notas. Se agrega el 7mo grado sobre la triada. Las septimas pueden ser mayor, menor o disminuida.</p>
+      <table class="itable">
+        <tr><th>Cifrado</th><th>Nombre</th><th>Estructura</th></tr>
+        <tr><td style="color:var(--acl)">CM7 / CMaj7</td><td>Mayor con 7ma mayor</td><td>3ra M + 5ta J + 7ma M</td></tr>
+        <tr><td style="color:var(--acl)">C7</td><td>Dominante (7ma menor)</td><td>3ra M + 5ta J + 7ma m</td></tr>
+        <tr><td style="color:var(--acl)">Cm7</td><td>Menor con 7ma menor</td><td>3ra m + 5ta J + 7ma m</td></tr>
+        <tr><td style="color:var(--acl)">Cm7(b5)</td><td>Semidisminuido</td><td>3ra m + 5ta dim + 7ma m</td></tr>
+        <tr><td style="color:var(--acl)">C° / Cdim7</td><td>Disminuido completo</td><td>3ra m + 5ta dim + 7ma dim</td></tr>
+        <tr><td style="color:var(--acl)">Csus4</td><td>4ta suspendida</td><td>Tonica + 4ta J + 5ta J</td></tr>
+        <tr><td style="color:var(--acl)">CM6</td><td>Con 6ta mayor</td><td>Triada + 6ta M (reemplaza 5ta)</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>🔄 Inversion de Acordes</h2>
+      <p>Invertir un acorde es poner la nota mas grave una octava arriba. Las triadas tienen posicion fundamental + 2 inversiones. Los acordes de 4 notas tienen 3 inversiones.</p>
+      <div class="formula">Fundamental: Do-Mi-Sol | 1ra inv: Mi-Sol-Do | 2da inv: Sol-Do-Mi</div>
+      <p style="margin-top:8px">En el cifrado se especifica la inversion con barra: <span style="color:var(--acl);font-family:'Courier New',monospace">Dm/F</span> = Re menor con bajo en Fa.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 6 ████████ -->
+<div id="p-n6" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel VI</div>
+    <div class="page-title">Campo Armonico Mayor</div>
+    <div class="page-sub">Los 7 acordes que nacen de la escala mayor y sus funciones armonicas.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>🏛 El Campo Armonico Mayor</h2>
+      <p>Es el grupo de acordes que se forman sobre cada nota de una escala mayor, respetando sus alteraciones. En el campo armonico mayor el patron siempre es el mismo:</p>
+      <table class="itable">
+        <tr><th>Grado</th><th>Estructura</th><th>Funcion</th></tr>
+        <tr><td class="justo"><strong>I</strong></td><td>Mayor con 7ma mayor (IM7)</td><td style="color:#22c55e">TONICA</td></tr>
+        <tr><td>II</td><td>Menor con 7ma menor (IIm7)</td><td style="color:#3b82f6">Sustituta Subdominante</td></tr>
+        <tr><td>III</td><td>Menor con 7ma menor (IIIm7)</td><td style="color:#22c55e">Sustituta Tonica</td></tr>
+        <tr><td class="justo"><strong>IV</strong></td><td>Mayor con 7ma mayor (IVM7)</td><td style="color:#3b82f6">SUBDOMINANTE</td></tr>
+        <tr><td class="justo"><strong>V</strong></td><td>Mayor con 7ma menor (V7)</td><td style="color:#ef4444">DOMINANTE</td></tr>
+        <tr><td>VI</td><td>Menor con 7ma menor (VIm7)</td><td style="color:#22c55e">Sustituta Tonica</td></tr>
+        <tr><td>VII</td><td>Semidisminuido (VIIm7b5)</td><td style="color:#ef4444">Sustituta Dominante</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>⚡ El Tritono</h2>
+      <p>La tension del DOMINANTE (V7) viene del <strong style="color:var(--acl)">tritono</strong>: la distancia de 3 tonos entre la 3ra mayor y la 7ma menor del acorde. Esta tension "impulsa" a resolver en la tonica.</p>
+      <div class="highlight"><p>En G7 (dominante de Do): Si y Fa forman el tritono. El Si quiere subir medio tono al Do, y el Fa quiere bajar medio tono al Mi. Juntos resuelven en Do-Mi, la tonica.</p></div>
+    </div>
+    <div class="section">
+      <h2>🔀 Funciones Sustitutas</h2>
+      <p>Los acordes que no son tonica/subdominante/dominante pueden SUSTITUIRLOS porque comparten notas:</p>
+      <ul>
+        <li><strong style="color:var(--gr)">III y VI → sustituyen al I (Tonica)</strong>: Tienen notas en comun con el I grado.</li>
+        <li><strong style="color:var(--bl)">II → sustituye al IV (Subdominante)</strong>: Contiene las notas del IV grado.</li>
+        <li><strong style="color:var(--re)">VII → sustituye al V (Dominante)</strong>: Contiene el tritono del dominante.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>🎵 Cadencias</h2>
+      <p>Combinaciones de acordes que crean tension y resolucion. Las tres principales:</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--bl);margin-bottom:4px">CADENCIA SUBDOMINANTE (Plagal)</div>
+          <div class="cadence-row"><div class="cadence-chord">IV</div><div class="cadence-arrow">→</div><div class="cadence-result">I</div></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--re);margin-bottom:4px">CADENCIA DOMINANTE (Autentica)</div>
+          <div class="cadence-row"><div class="cadence-chord">V7</div><div class="cadence-arrow">→</div><div class="cadence-result">I</div></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--ac);margin-bottom:4px">CADENCIA COMPUESTA</div>
+          <div class="cadence-row"><div class="cadence-chord">IV</div><div class="cadence-arrow">→</div><div class="cadence-chord">V7</div><div class="cadence-arrow">→</div><div class="cadence-result">I</div></div>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top:14px"><p>💡 <strong>Cadencia AUTENTICA</strong>: resuelve en el I grado. <strong>Cadencia ROTA</strong>: resuelve en una funcion sustituta de la tonica (III o VI).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 7 ████████ -->
+<div id="p-n7" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel VII</div>
+    <div class="page-title">Campo Armonico Menor</div>
+    <div class="page-sub">La armonia en tonalidades menores: mas compleja y expresiva que la mayor.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>🌙 Campo Armonico de la Menor Armonica</h2>
+      <p>El mas usado de los tres campos menores porque tiene el dominante V7 con tritono.</p>
+      <table class="itable">
+        <tr><th>Grado</th><th>Cifrado</th><th>Estructura</th><th>Funcion</th></tr>
+        <tr><td class="justo"><strong>I</strong></td><td style="color:var(--acl)">Im</td><td>Menor (triada)</td><td style="color:#22c55e">TONICA</td></tr>
+        <tr><td>II</td><td style="color:var(--acl)">IIm7(b5)</td><td>Semidisminuido</td><td style="color:#3b82f6">Sub. Subdominante</td></tr>
+        <tr><td>♭III</td><td style="color:var(--acl)">♭IIIM7</td><td>Mayor con 7ma mayor</td><td style="color:#22c55e">Sub. Tonica</td></tr>
+        <tr><td class="justo"><strong>IV</strong></td><td style="color:var(--acl)">IVm7</td><td>Menor con 7ma menor</td><td style="color:#3b82f6">SUBDOMINANTE</td></tr>
+        <tr><td class="justo"><strong>V</strong></td><td style="color:var(--acl)">V7</td><td>Mayor con 7ma menor</td><td style="color:#ef4444">DOMINANTE</td></tr>
+        <tr><td>♭VI</td><td style="color:var(--acl)">♭VIM7</td><td>Mayor con 7ma mayor</td><td style="color:#3b82f6">Sub. Subdominante</td></tr>
+        <tr><td>VII</td><td style="color:var(--acl)">VII°</td><td>Disminuido completo</td><td style="color:#ef4444">Sub. Dominante</td></tr>
+      </table>
+      <div class="highlight"><p>⚠️ En el campo menor no hay un campo completamente estable. Algunos grados toman estructuras de la natural, otros de la armonica o melodica. El I grado aparece generalmente como triada porque la 7ma mayor no suena bien en menor.</p></div>
+    </div>
+    <div class="section">
+      <h2>🔀 Funciones Sustitutas Menores</h2>
+      <ul>
+        <li><strong style="color:var(--gr)">♭IIIM7 → sustituye al Im (Tonica)</strong></li>
+        <li><strong style="color:var(--bl)">IIm7(b5), ♭VIM7, ♭VII7 → sustituyen al IVm7 (Subdominante)</strong></li>
+        <li><strong style="color:var(--re)">VII°(7dis) → sustituye al V7 (Dominante)</strong></li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>🎵 Cadencias en el Campo Menor</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--bl);margin-bottom:4px">SUBDOMINANTE AUTENTICA</div>
+          <div class="cadence-row"><div class="cadence-chord">IVm7</div><div class="cadence-arrow">→</div><div class="cadence-result">Im</div></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--re);margin-bottom:4px">DOMINANTE AUTENTICA</div>
+          <div class="cadence-row"><div class="cadence-chord">V7</div><div class="cadence-arrow">→</div><div class="cadence-result">Im</div></div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--ac);margin-bottom:4px">COMPUESTA AUTENTICA</div>
+          <div class="cadence-row"><div class="cadence-chord">IVm7</div><div class="cadence-arrow">→</div><div class="cadence-chord">V7</div><div class="cadence-arrow">→</div><div class="cadence-result">Im</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 8 ████████ -->
+<div id="p-n8" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel VIII</div>
+    <div class="page-title">Armonia Avanzada</div>
+    <div class="page-sub">Dominantes secundarios, sustitutos tritonales y acordes disminuidos.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>🎯 Dominantes Secundarios</h2>
+      <p>Un dominante es siempre acorde mayor con 7ma menor. Cualquier grado del campo armonico puede tener su propio dominante secundario — un acorde dominante ubicado una quinta justa arriba de ese grado, que "tira" hacia el.</p>
+      <div class="highlight"><p>💡 Se cifran como <strong style="color:var(--acl)">V/IIm7</strong>, <strong style="color:var(--acl)">V/IVM7</strong> etc. (V del grado de resolucion). Son acordes NO diatónicos — usan notas fuera de la escala.</p></div>
+      <p>El unico grado sin dominante secundario es el VII° (disminuido completo) en el campo mayor, y el II° en el menor.</p>
+      <table class="itable">
+        <tr><th>Dominante Secundario</th><th>Resuelve en</th></tr>
+        <tr><td style="color:var(--acl)">V/IIm7</td><td>IIm7</td></tr>
+        <tr><td style="color:var(--acl)">V/IIIm7</td><td>IIIm7</td></tr>
+        <tr><td style="color:var(--acl)">V/IVM7</td><td>IVM7</td></tr>
+        <tr><td style="color:var(--acl)">V/V7</td><td>V7</td></tr>
+        <tr><td style="color:var(--acl)">V/VIm7</td><td>VIm7</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>🔄 Sustitutos Tritonales</h2>
+      <p>Un sustituto tritonal es un acorde dominante que puede reemplazar a cualquier dominante porque contiene el mismo tritono (invertido). Se ubica <strong style="color:var(--acl)">medio tono arriba</strong> del acorde de resolucion.</p>
+      <div class="highlight"><p>💡 G7 (dominante de Do) y Db7 (sustituto tritonal) contienen el mismo tritono Si-Fa. Por eso Db7 puede resolver en Do igual que G7.</p></div>
+      <p>Se cifran con <span style="color:var(--acl);font-family:'Courier New',monospace">susV/I</span>. Resuelven con una flecha punteada (↝) para diferenciarlos de los dominantes normales.</p>
+    </div>
+    <div class="section">
+      <h2>🔗 IIm7 Relativos</h2>
+      <p>Son acordes menores con 7ma menor asociados a cualquier acorde dominante, ubicados una cuarta justa abajo del dominante. Tienen funcion subdominante y crean el movimiento cadencial <strong style="color:var(--acl)">II → V → I</strong>.</p>
+      <div class="cadence-row" style="font-size:14px">
+        <div class="cadence-chord" style="padding:6px 14px">IIm7</div>
+        <div class="cadence-arrow" style="font-size:20px">→</div>
+        <div class="cadence-chord" style="padding:6px 14px">V7</div>
+        <div class="cadence-arrow" style="font-size:20px">→</div>
+        <div class="cadence-result" style="padding:6px 14px;font-size:13px">I</div>
+      </div>
+      <p style="margin-top:10px">Esta cadencia II-V-I es la base del jazz y de gran parte de la musica moderna.</p>
+    </div>
+    <div class="section">
+      <h2>🎲 Acordes Disminuidos</h2>
+      <p>El acorde disminuido completo (triada disminuida + 7ma disminuida) tiene una propiedad especial: puede tener <strong style="color:var(--acl)">cuatro fundamentales posibles</strong> porque sus notas estan separadas por terceras menores iguales.</p>
+      <p>Se usan mucho como acordes de paso cromatico ascendente o descendente entre dos acordes diatonicos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 9 ████████ -->
+<div id="p-n9" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel IX</div>
+    <div class="page-title">Modos Griegos e Improvisacion</div>
+    <div class="page-sub">Los 7 modos de la escala mayor y como usarlos para improvisar.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>🏛 Los 7 Modos Griegos</h2>
+      <p>Los modos son las 7 posibles formas de organizar las notas de una escala mayor, comenzando desde cada grado. Cada uno tiene un caracter emocional distinto.</p>
+      <div class="mode-grid">
+        <div class="mode-card">
+          <h4>I — Jonico</h4>
+          <p>Es la escala mayor. Brillante, alegre.</p>
+          <div class="mode-pattern">T T ST T T T ST</div>
+        </div>
+        <div class="mode-card">
+          <h4>II — Dorico</h4>
+          <p>Menor con 6ta mayor. Jazz, funk, modal. "So What" de Miles Davis.</p>
+          <div class="mode-pattern">T ST T T T ST T</div>
+        </div>
+        <div class="mode-card">
+          <h4>III — Frigio</h4>
+          <p>Menor con 2da menor. Flamenco, metal, dramatico.</p>
+          <div class="mode-pattern">ST T T T ST T T</div>
+        </div>
+        <div class="mode-card">
+          <h4>IV — Lidio</h4>
+          <p>Mayor con 4ta aumentada. Etéreo, cinematico, fantastico.</p>
+          <div class="mode-pattern">T T T ST T T ST</div>
+        </div>
+        <div class="mode-card">
+          <h4>V — Mixolidio</h4>
+          <p>Mayor con 7ma menor. Blues, rock, muy usado en dominantes.</p>
+          <div class="mode-pattern">T T ST T T ST T</div>
+        </div>
+        <div class="mode-card">
+          <h4>VI — Eolico</h4>
+          <p>Escala menor natural. Triste, melancolico, romantico.</p>
+          <div class="mode-pattern">T ST T T ST T T</div>
+        </div>
+        <div class="mode-card">
+          <h4>VII — Locrio</h4>
+          <p>Muy inestable (5ta disminuida). Raramente usado como base.</p>
+          <div class="mode-pattern">ST T T ST T T T</div>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top:6px"><p>💡 <strong>Truco para encontrar un modo:</strong> Toma la escala mayor de la tonica del modo. El modo empieza en el grado que corresponda. Ej: Dorico de Re = escala de Do mayor comenzando en Re.</p></div>
+    </div>
+    <div class="section">
+      <h2>🎸 Escalas para Improvisacion</h2>
+      <h3>Sobre el campo armonico mayor</h3>
+      <table class="itable">
+        <tr><th>Acorde</th><th>Escala/Modo</th></tr>
+        <tr><td style="color:var(--acl)">IM7</td><td>Jonico (mayor) o Lidio</td></tr>
+        <tr><td style="color:var(--acl)">IIm7</td><td>Dorico</td></tr>
+        <tr><td style="color:var(--acl)">IIIm7</td><td>Frigio</td></tr>
+        <tr><td style="color:var(--acl)">IVM7</td><td>Lidio</td></tr>
+        <tr><td style="color:var(--acl)">V7</td><td>Mixolidio</td></tr>
+        <tr><td style="color:var(--acl)">VIm7</td><td>Eolico (menor natural)</td></tr>
+        <tr><td style="color:var(--acl)">VIIm7(b5)</td><td>Locrio</td></tr>
+      </table>
+      <h3>Como empezar a improvisar</h3>
+      <ul>
+        <li>Empieza con la <strong style="color:var(--acl)">pentatonica menor</strong> — suena bien sobre casi todo.</li>
+        <li>Identifica la tonalidad del tema y usa la escala correspondiente.</li>
+        <li>Escucha el bajo para entender la progresion de acordes.</li>
+        <li>Prueba la pentatonica mayor sobre acordes mayores y la menor sobre menores.</li>
+        <li>Agrega de a poco las notas "extra" del modo completo.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>🔀 Intercambio Modal</h2>
+      <p>Consiste en tomar acordes del campo armonico del modo paralelo (mismo nombre, diferente modo). Por ejemplo, en Do mayor usar acordes del campo de Do menor. El acorde IVm (Fa menor) en lugar del IVM (Fa mayor) es intercambio modal muy comun.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ████████ NIVEL 10 ████████ -->
+<div id="p-n10" class="panel">
+  <div class="page-header">
+    <div class="page-level">Nivel X</div>
+    <div class="page-title">Arreglo, Modulacion y Rearmonizacion</div>
+    <div class="page-sub">Herramientas avanzadas para transformar y enriquecer la armonia de cualquier tema.</div>
+  </div>
+  <div class="content">
+    <div class="section">
+      <h2>🎛 Rearmonizacion</h2>
+      <p>Cambiar los acordes de un tema manteniendo la melodia. Las herramientas disponibles incluyen:</p>
+      <ul>
+        <li>Reemplazar funciones principales por sus sustitutas.</li>
+        <li>Agregar dominantes secundarios antes de los acordes del campo.</li>
+        <li>Usar sustitutos tritonales en lugar de dominantes.</li>
+        <li>Agregar IIm7 relativos antes de cada dominante.</li>
+        <li>Intercambio modal con acordes del campo paralelo.</li>
+      </ul>
+    </div>
+    <div class="section">
+      <h2>🎭 Modulacion</h2>
+      <p>Cambio de tonalidad dentro de un tema. Puede ser:</p>
+      <ul>
+        <li><strong style="color:var(--acl)">Directa:</strong> Cambio abrupto sin preparacion. Produce sorpresa.</li>
+        <li><strong style="color:var(--acl)">Por dominante:</strong> Usar un V7 de la nueva tonalidad para preparar el cambio.</li>
+        <li><strong style="color:var(--acl)">Por acorde comun:</strong> Un acorde que existe en las dos tonalidades hace la transicion.</li>
+        <li><strong style="color:var(--acl)">Cromatica:</strong> Movimiento por semitonos hacia la nueva tonalidad.</li>
+      </ul>
+      <div class="highlight"><p>💡 Las tonalidades vecinas (adyacentes en el circulo de quintas) son las mas faciles para modular porque comparten 6 de las 7 notas.</p></div>
+    </div>
+    <div class="section">
+      <h2>🎵 Tensiones</h2>
+      <p>Son notas que se agregan a los acordes mas alla de la 7ma, creando colores sonoros mas ricos. Las principales son:</p>
+      <table class="itable">
+        <tr><th>Tension</th><th>Intervalo</th><th>Sobre que acordes</th></tr>
+        <tr><td style="color:var(--acl)">9na (2da en octava alta)</td><td>Mayor o menor</td><td>Dominantes, menores, mayores</td></tr>
+        <tr><td style="color:var(--acl)">11na (4ta aumentada)</td><td>Aumentada</td><td>Dominantes y mayores</td></tr>
+        <tr><td style="color:var(--acl)">13ra (6ta en octava alta)</td><td>Mayor o menor</td><td>Dominantes</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <h2>📏 Transporte</h2>
+      <p>Cambiar todas las notas de un tema para que empiece en una tonalidad diferente. El sistema de numerales romanos (I, II, III...) es fundamental para transportar: memorizas los numeros y los traduces a la nueva tonalidad.</p>
+      <div class="highlight"><p>💡 <strong>Pedal:</strong> Una nota sostenida (generalmente el bajo) mientras los acordes cambian encima. Crea tension armonica muy efectiva. El pedal mas comun es en la tonica o en el dominante.</p></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<button class="back-to-top" onclick="document.getElementById('main').scrollTop=0;window.scrollTo(0,0)">↑ Arriba</button>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+var NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var ES={C:'Do','C#':'Do#',D:'Re','D#':'Re#',E:'Mi',F:'Fa','F#':'Fa#',G:'Sol','G#':'Sol#',A:'La','A#':'La#',B:'Si'};
+var MAJ_INT=[0,2,4,5,7,9,11];
+var MIN_INT=[0,2,3,5,7,8,10];
+var HARM_INT=[0,2,3,5,7,8,11];
+var MEL_INT=[0,2,3,5,7,9,11];
+var CIRCLE=['C','G','D','A','E','B','F#','C#','G#','D#','A#','F'];
+var CIRCLE_M=['A','E','B','F#','C#','G#','D#','A#','F','C','G','D'];
+var SYM_MAJ=['I','ii','iii','IV','V','vi','vii'];
+var SYM_MIN=['i','ii','bIII','iv','V','bVI','VII'];
+var TYP_MAJ=['Mayor','menor','menor','Mayor','Mayor','menor','dism.'];
+var TYP_MIN=['menor','dism.','Mayor','menor','Mayor','Mayor','dis.'];
+var CI_MAJ=[[0,4,7],[0,3,7],[0,3,7],[0,4,7],[0,4,7],[0,3,7],[0,3,6]];
+var CI_MIN=[[0,3,7],[0,3,6],[0,4,7],[0,3,7],[0,4,7],[0,4,7],[0,3,6]];
+var FREQ={C:261.63,'C#':277.18,D:293.66,'D#':311.13,E:329.63,F:349.23,'F#':369.99,G:392,'G#':415.3,A:440,'A#':466.16,B:493.88};
+var CINFO={
+  C:{sf:'Sin sostenidos ni bemoles',nb:['G','F'],rm:'A',ch:'Pura y neutral, perfecta para empezar'},
+  G:{sf:'1 sostenido (Fa#)',nb:['D','C'],rm:'E',ch:'Brillante y pastoral, folk y country'},
+  D:{sf:'2 sostenidos (Fa#, Do#)',nb:['A','G'],rm:'B',ch:'Triunfal y alegre, muy usada en rock'},
+  A:{sf:'3 sostenidos',nb:['E','D'],rm:'F#',ch:'Calida y apasionada, favorita del blues'},
+  E:{sf:'4 sostenidos',nb:['B','A'],rm:'C#',ch:'Brillante y penetrante, epica'},
+  B:{sf:'5 sostenidos',nb:['F#','E'],rm:'G#',ch:'Intensa y dramatica'},
+  'F#':{sf:'6 sostenidos',nb:['C#','B'],rm:'D#',ch:'Brillantez extrema, enarmonica de Gb'},
+  'C#':{sf:'7 sostenidos',nb:['G#','F#'],rm:'A#',ch:'Maxima brillantez'},
+  'G#':{sf:'4 bemoles (Ab)',nb:['D#','C#'],rm:'F',ch:'Oscura y misteriosa'},
+  'D#':{sf:'3 bemoles (Eb)',nb:['A#','G#'],rm:'C',ch:'Noble y solemne, clasica'},
+  'A#':{sf:'2 bemoles (Bb)',nb:['F','D#'],rm:'G',ch:'Redonda y calida, jazz y soul'},
+  F:{sf:'1 bemol (Sib)',nb:['C','A#'],rm:'D',ch:'Suave e intimista'}
+};
+var PROGS=[
+  {name:'La clasica pop',roman:['I','IV','V','I'],desc:'La mas usada en pop, rock y cumbia. Suena completa y satisfactoria.',genre:'Pop, Rock, Cumbia'},
+  {name:'La romantica',roman:['I','V','vi','IV'],desc:'Usada en miles de canciones pop. Tension y resolucion perfecta.',genre:'Pop, Baladas'},
+  {name:'La melancolica',roman:['vi','IV','I','V'],desc:'Empieza en el relativo menor. Suena emotiva y reflexiva.',genre:'Pop emocional'},
+  {name:'Blues basico',roman:['I','IV','I','V','IV','I'],desc:'La base del blues y rock clasico. Muy expresiva.',genre:'Blues, Rock'},
+  {name:'La andaluza',roman:['i','VII','VI','V'],desc:'Tipica del flamenco y musica latina. Dramatica y apasionada.',genre:'Flamenco, Latin'},
+  {name:'50s Doo-wop',roman:['I','vi','IV','V'],desc:'Caracteristica del rock de los 50s. Nostalgica y pegadiza.',genre:'Rock 50s, Oldies'},
+  {name:'II-V-I (Jazz)',roman:['ii','V','I'],desc:'La cadencia fundamental del jazz. Tension - dominante - resolucion.',genre:'Jazz'},
+  {name:'La plagal',roman:['IV','I'],desc:'Cadencia plagal o de "amen". Usada al final de himnos religiosos.',genre:'Gospel, Clasica'},
+];
+
+var ROOT='C', TYPE='major', ROOT2='C', TYPE2='major', ROOT3='C', TYPE3='major';
+var ACtx=null;
+
+function getACtx(){if(!ACtx)ACtx=new(window.AudioContext||window.webkitAudioContext)();return ACtx;}
+function tone(freq,start,dur){
+  var ctx=getACtx(),o=ctx.createOscillator(),g=ctx.createGain();
+  o.connect(g);g.connect(ctx.destination);
+  o.type='triangle';o.frequency.value=freq;
+  g.gain.setValueAtTime(0,start);
+  g.gain.linearRampToValueAtTime(0.22,start+0.02);
+  g.gain.exponentialRampToValueAtTime(0.001,start+dur);
+  o.start(start);o.stop(start+dur+0.05);
+}
+function playChordNotes(notes){var ctx=getACtx(),now=ctx.currentTime;for(var i=0;i<notes.length;i++){if(FREQ[notes[i]])tone(FREQ[notes[i]],now,1.4);}}
+function playScale(){
+  var ints=TYPE==='major'?MAJ_INT:TYPE==='minor'?MIN_INT:TYPE==='harmonic'?HARM_INT:MEL_INT;
+  var idx=NOTES.indexOf(ROOT),ctx=getACtx(),now=ctx.currentTime;
+  var s=ints.map(function(x){return NOTES[(idx+x)%12];});
+  var full=s.concat([s[0]]);
+  for(var i=0;i<full.length;i++){if(FREQ[full[i]])tone(FREQ[full[i]]*(i===s.length?2:1),now+i*0.18,0.5);}
+}
+function playKey(note){if(FREQ[note])tone(FREQ[note],getACtx().currentTime,1);}
+function playProg(pi,r,t){
+  var syms=t==='major'?SYM_MAJ:SYM_MIN;
+  var chords=getChords(r,t);
+  var map={};for(var i=0;i<syms.length;i++)map[syms[i]]=chords[i];
+  var res=[];for(var i=0;i<PROGS[pi].roman.length;i++){if(map[PROGS[pi].roman[i]])res.push(map[PROGS[pi].roman[i]]);}
+  var ctx=getACtx(),now=ctx.currentTime;
+  for(var ci=0;ci<res.length;ci++){for(var j=0;j<res[ci].notes.length;j++){if(FREQ[res[ci].notes[j]])tone(FREQ[res[ci].notes[j]],now+ci*1.1,0.9);}}
+  var btn=document.getElementById('pb'+pi);
+  if(btn){btn.textContent='...';btn.className='prog-play-btn playing';setTimeout(function(){btn.textContent='▶';btn.className='prog-play-btn';},res.length*1100+400);}
+}
+
+function getScale(r,t){
+  var idx=NOTES.indexOf(r);
+  var ints=t==='major'?MAJ_INT:t==='minor'?MIN_INT:t==='harmonic'?HARM_INT:MEL_INT;
+  var out=[];for(var i=0;i<ints.length;i++)out.push(NOTES[(idx+ints[i])%12]);
+  return out;
+}
+function getChords(r,t){
+  var s=getScale(r,t==='major'?'major':'minor');
+  var ci=t==='major'?CI_MAJ:CI_MIN;
+  var sym=t==='major'?SYM_MAJ:SYM_MIN;
+  var typ=t==='major'?TYP_MAJ:TYP_MIN;
+  var out=[];
+  for(var i=0;i<s.length;i++){
+    var ni=NOTES.indexOf(s[i]),ns=[];
+    for(var j=0;j<ci[i].length;j++)ns.push(NOTES[(ni+ci[i][j])%12]);
+    out.push({name:s[i],symbol:sym[i],type:typ[i],notes:ns});
+  }
+  return out;
+}
+function chordSuffix(c){return c.type==='menor'?'m':c.type==='dism.'||c.type==='dis.'?'°':'';}
+
+// ── PANELS ────────────────────────────────────────────────────────────────────
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nav-item').forEach(function(b){b.classList.remove('active');});
+  var p=document.getElementById('p-'+id);
+  if(p)p.classList.add('active');
+  var btns=document.querySelectorAll('.nav-item');
+  for(var i=0;i<btns.length;i++){
+    if(btns[i].getAttribute('onclick')&&btns[i].getAttribute('onclick').indexOf("'"+id+"'")>=0){btns[i].classList.add('active');break;}
+  }
+  if(window.innerWidth<=700){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+  window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+
+// ── SCALES TAB ────────────────────────────────────────────────────────────────
+function setType(t){
+  TYPE=t;
+  ['maj','min','harm','mel'].forEach(function(x){document.getElementById('btn-'+x).className='sbtn';});
+  var map={major:'maj',minor:'min',harmonic:'harm',melodic:'mel'};
+  document.getElementById('btn-'+map[t]).className='sbtn on';
+  renderScale();renderPiano();
+}
+function setNote(n){ROOT=n;renderNoteBtns();renderScale();renderPiano();}
+
+function renderNoteBtns(){
+  var h='';for(var i=0;i<NOTES.length;i++){var n=NOTES[i];h+='<button class="sbtn'+(n===ROOT?' on':'')+'" onclick="setNote(\''+n+'\')">'+n+'</button>';}
+  document.getElementById('note-btns').innerHTML=h;
+}
+function renderScale(){
+  var ints=TYPE==='major'?MAJ_INT:TYPE==='minor'?MIN_INT:TYPE==='harmonic'?HARM_INT:MEL_INT;
+  var idx=NOTES.indexOf(ROOT),s=ints.map(function(x){return NOTES[(idx+x)%12];});
+  var titles={major:'Mayor',minor:'Menor Natural',harmonic:'Menor Armonica',melodic:'Menor Melodica'};
+  document.getElementById('scale-title').textContent='Escala de '+ES[ROOT]+' '+titles[TYPE];
+  var descs={
+    major:'Sonido brillante y alegre. La escala fundamental de la musica occidental.',
+    minor:'Sonido oscuro y emotivo. Es la escala menor basica (antigua). No tiene alteraciones en La m.',
+    harmonic:'El 7mo grado esta ascendido medio tono. Sonido algo arabesco. Muy usada en armonia por su dominante con tritono.',
+    melodic:'Sube con 6to y 7mo grado ascendidos. Baja igual que la menor natural. Usada en contextos melodicos.'
+  };
+  document.getElementById('scale-desc').textContent=descs[TYPE];
+  var fmls={
+    major:'T — T — ST — T — T — T — ST',
+    minor:'T — ST — T — T — ST — T — T',
+    harmonic:'T — ST — T — T — ST — T½ — ST',
+    melodic:'Subiendo: T — ST — T — T — T — T — ST  |  Bajando: T — T — ST — T — T — ST — T'
+  };
+  document.getElementById('scale-formula').textContent=fmls[TYPE];
+  var h='';
+  for(var i=0;i<s.length;i++){
+    h+='<div style="display:flex;flex-direction:column;align-items:center;gap:4px">';
+    h+='<div class="note'+(i===0?' root':'')+'" onclick="playKey(\''+s[i]+'\')" style="cursor:pointer">'+ES[s[i]]+'</div>';
+    h+='<span style="font-size:10px;color:var(--t3)">'+(i+1)+'</span></div>';
+    if(i<s.length-1)h+='<div class="note-arrow">→</div>';
+  }
+  document.getElementById('scale-notes').innerHTML=h;
+  var cons='<p style="font-size:12px;color:var(--t2);margin-bottom:8px">Para construir la escala de <strong style="color:var(--acl)">'+ES[ROOT]+' '+titles[TYPE]+'</strong>, comienza en '+ES[ROOT]+' y sigue el patron de tonos y semitonos:</p>';
+  cons+='<div class="note-row">';
+  for(var i=0;i<s.length;i++){
+    cons+='<div class="note'+(i===0?' root':'')+'" style="cursor:pointer" onclick="playKey(\''+s[i]+'\')">'+ES[s[i]]+'</div>';
+    if(i<s.length-1){
+      var dist=ints[i+1]-ints[i];
+      var label=dist===1?'ST':dist===2?'T':dist===3?'T½':'?';
+      var col=dist===1?'var(--re)':dist===2?'var(--gr)':'var(--acl)';
+      cons+='<span style="font-size:10px;color:'+col+';margin:0 2px">'+label+'</span>';
+    }
+  }
+  cons+='</div>';
+  document.getElementById('scale-construction').innerHTML=cons;
+}
+function renderPiano(){
+  var ints=TYPE==='major'?MAJ_INT:TYPE==='minor'?MIN_INT:TYPE==='harmonic'?HARM_INT:MEL_INT;
+  var idx=NOTES.indexOf(ROOT);
+  var scale=ints.map(function(x){return NOTES[(idx+x)%12];});
+  var whites=['C','D','E','F','G','A','B'];
+  var blackMap={'C#':0,'D#':1,'F#':3,'G#':4,'A#':5};
+  var ww=34,h='';
+  for(var i=0;i<whites.length;i++){
+    var n=whites[i],hl=scale.indexOf(n)>=0,isRoot=n===scale[0];
+    h+='<div class="wk'+(isRoot?' rt':hl?' hl':'')+'" style="left:'+(i*ww)+'px" onclick="playKey(\''+n+'\')"><span class="klbl">'+ES[n]+'</span></div>';
+  }
+  var bkeys=Object.keys(blackMap);
+  for(var i=0;i<bkeys.length;i++){
+    var n=bkeys[i],pos=blackMap[n],hl=scale.indexOf(n)>=0,isRoot=n===scale[0];
+    h+='<div class="bk'+(isRoot?' rt':hl?' hl':'')+'" style="left:'+(pos*ww+ww-11)+'px" onclick="playKey(\''+n+'\')"></div>';
+  }
+  document.getElementById('piano').innerHTML=h;
+}
+
+// ── CIRCLE ────────────────────────────────────────────────────────────────────
+function renderCircle(){
+  var cx=170,cy=170,rO=130,rM=85;
+  var info=CINFO[ROOT]||{};
+  var o='<defs><radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1e2333"/><stop offset="100%" stop-color="#181c27"/></radialGradient></defs>';
+  o+='<circle cx="'+cx+'" cy="'+cy+'" r="160" fill="url(#cg)" stroke="#2d3450" stroke-width="1"/>';
+  for(var i=0;i<CIRCLE.length;i++){
+    var note=CIRCLE[i],a=(i*30-90)*Math.PI/180,x=cx+rO*Math.cos(a),y=cy+rO*Math.sin(a);
+    var isSel=note===ROOT,isNb=info.nb&&info.nb.indexOf(note)>=0;
+    var fill=isSel?'#e8a045':isNb?'#7a4f1a':'#252b3d';
+    var stroke=isSel?'#f0be7a':isNb?'#e8a045':'#2d3450';
+    var sw=isSel||isNb?2:1,fs=isSel?13:11,fc=isSel?'#fff':isNb?'#f0be7a':'#eef0f5';
+    o+='<g onclick="setNoteCircle(\''+note+'\')" style="cursor:pointer">';
+    o+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+    o+='<text x="'+x+'" y="'+(y+1)+'" text-anchor="middle" dominant-baseline="middle" font-size="'+fs+'" font-weight="700" fill="'+fc+'" font-family="serif">'+note+'</text>';
+    o+='</g>';
+  }
+  for(var i=0;i<CIRCLE_M.length;i++){
+    var note=CIRCLE_M[i],a=(i*30-90)*Math.PI/180,x=cx+rM*Math.cos(a),y=cy+rM*Math.sin(a);
+    var isRel=info.rm===note;
+    o+='<g onclick="setNoteCircle(\''+CIRCLE[i]+'\')" style="cursor:pointer">';
+    o+='<circle cx="'+x+'" cy="'+y+'" r="17" fill="'+(isRel?'#2a1f00':'#1e2333')+'" stroke="'+(isRel?'#e8a045':'#2d3450')+'" stroke-width="'+(isRel?2:1)+'"/>';
+    o+='<text x="'+x+'" y="'+(y+1)+'" text-anchor="middle" dominant-baseline="middle" font-size="8" font-weight="600" fill="'+(isRel?'#f0be7a':'#5c6480')+'" font-family="sans-serif">'+note+'m</text>';
+    o+='</g>';
+  }
+  o+='<circle cx="'+cx+'" cy="'+cy+'" r="50" fill="#181c27" stroke="#2d3450" stroke-width="1.5"/>';
+  o+='<text x="'+cx+'" y="'+(cy-8)+'" text-anchor="middle" font-size="9" fill="#5c6480" font-family="sans-serif">Circulo</text>';
+  o+='<text x="'+cx+'" y="'+(cy+6)+'" text-anchor="middle" font-size="9" fill="#5c6480" font-family="sans-serif">de Quintas</text>';
+  document.getElementById('circle-svg').innerHTML=o;
+  var el=document.getElementById('circle-info');
+  if(info.ch){
+    el.style.display='block';
+    el.innerHTML='<div style="font-family:serif;font-size:20px;font-weight:900;color:#e8a045;margin-bottom:12px">'+ROOT+' Mayor</div>'+
+      '<div class="info-row"><span class="info-icon">🎼</span><div><span class="info-label">Armadura: </span><span class="info-val">'+info.sf+'</span></div></div>'+
+      '<div class="info-row"><span class="info-icon">🌙</span><div><span class="info-label">Relativa menor: </span><span class="info-val">'+info.rm+'m ('+ES[info.rm]+' menor)</span></div></div>'+
+      '<div class="info-row"><span class="info-icon">🔗</span><div><span class="info-label">Vecinas: </span><span class="info-val">'+(info.nb||[]).join(' y ')+'</span></div></div>'+
+      '<div class="info-row"><span class="info-icon">✨</span><div><span class="info-label">Caracter: </span><span class="info-val">'+info.ch+'</span></div></div>'+
+      '<div style="margin-top:10px;padding:8px 10px;background:var(--s1);border-radius:8px;font-size:11px;color:var(--t3);line-height:1.7">Las tonalidades naranja son las <strong style="color:var(--t2)">vecinas</strong> — comparten casi todas las notas. La interna resaltada es la <strong style="color:var(--t2)">relativa menor</strong>.</div>';
+  } else {el.style.display='none';}
+}
+function setNoteCircle(n){ROOT=n;renderNoteBtns();renderScale();renderPiano();renderCircle();}
+
+// ── CHORDS ────────────────────────────────────────────────────────────────────
+function setType2(t){
+  TYPE2=t;
+  document.getElementById('btn-maj2').className='sbtn'+(t==='major'?' on':'');
+  document.getElementById('btn-min2').className='sbtn'+(t==='minor'?' on':'');
+  renderChords();
+}
+function setNote2(n){ROOT2=n;renderNoteBtns2();renderChords();}
+function renderNoteBtns2(){
+  var h='';for(var i=0;i<NOTES.length;i++){var n=NOTES[i];h+='<button class="sbtn'+(n===ROOT2?' on':'')+'" onclick="setNote2(\''+n+'\')">'+n+'</button>';}
+  document.getElementById('note-btns2').innerHTML=h;
+}
+function renderChords(){
+  var chords=getChords(ROOT2,TYPE2);
+  document.getElementById('chords-title').textContent='Campo Armonico de '+ES[ROOT2]+' '+(TYPE2==='major'?'Mayor':'Menor');
+  document.getElementById('chords-intro').textContent='Los 7 acordes que nacen naturalmente de la escala de '+ES[ROOT2]+' '+(TYPE2==='major'?'mayor':'menor')+'. Cada acorde toma las notas de la escala sin agregar alteraciones externas. Pulsa ▶ para escuchar cada uno.';
+  var funcColors={0:'var(--gr)',3:'#3b82f6',4:'var(--re)'};
+  var h='';
+  for(var i=0;i<chords.length;i++){
+    var c=chords[i],suf=chordSuffix(c);
+    var border=i===0?'var(--gr)':i===3?'#3b82f6':i===4?'var(--re)':'var(--bd)';
+    var notesStr=JSON.stringify(c.notes);
+    h+='<div class="chord-card" style="border-color:'+border+'">';
+    h+='<div class="degree">'+c.symbol+'</div>';
+    h+='<div class="chord-name">'+ES[c.name]+suf+'</div>';
+    h+='<div class="chord-type">'+c.type+'</div>';
+    h+='<div class="chord-notes">'+c.notes.map(function(n){return ES[n];}).join(' - ')+'</div>';
+    h+='<button onclick=\'playChordNotes('+notesStr+')\'>▶</button>';
+    h+='</div>';
+  }
+  document.getElementById('chords-grid').innerHTML=h;
+}
+
+// ── PROGRESSIONS ─────────────────────────────────────────────────────────────
+function setType3(t){
+  TYPE3=t;
+  document.getElementById('btn-maj3').className='sbtn'+(t==='major'?' on':'');
+  document.getElementById('btn-min3').className='sbtn'+(t==='minor'?' on':'');
+  renderProgs();
+}
+function setNote3(n){ROOT3=n;renderNoteBtns3();renderProgs();}
+function renderNoteBtns3(){
+  var h='';for(var i=0;i<NOTES.length;i++){var n=NOTES[i];h+='<button class="sbtn'+(n===ROOT3?' on':'')+'" onclick="setNote3(\''+n+'\')">'+n+'</button>';}
+  document.getElementById('note-btns3').innerHTML=h;
+}
+function renderProgs(){
+  var syms=TYPE3==='major'?SYM_MAJ:SYM_MIN;
+  var chords=getChords(ROOT3,TYPE3);
+  var map={};for(var i=0;i<syms.length;i++)map[syms[i]]=chords[i];
+  var h='';
+  for(var pi=0;pi<PROGS.length;pi++){
+    var p=PROGS[pi];
+    var res=[];for(var i=0;i<p.roman.length;i++){if(map[p.roman[i]])res.push(map[p.roman[i]]);}
+    var chtml='';for(var i=0;i<res.length;i++){chtml+='<div class="prog-chord"><div class="prog-chord-name">'+ES[res[i].name]+chordSuffix(res[i])+'</div><div class="prog-chord-sym">'+res[i].symbol+'</div></div>';}
+    h+='<div class="prog-card">';
+    h+='<div class="prog-header"><span class="prog-name">'+p.name+'</span><span class="prog-roman">'+p.roman.join(' — ')+'</span>';
+    h+='<span style="font-size:10px;color:var(--t3);margin-left:4px">'+p.genre+'</span>';
+    h+='<button class="prog-play-btn" id="pb'+pi+'" onclick="playProg('+pi+',\''+ROOT3+'\',\''+TYPE3+'\')">▶</button></div>';
+    h+='<p class="prog-desc">'+p.desc+'</p>';
+    h+='<div class="prog-chords">'+chtml+'</div></div>';
+  }
+  document.getElementById('progs-list').innerHTML=h;
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────────────────────
+var qScore=0,qTotal=0,qAnswered=false;
+var QUESTIONS=[
+  {q:'¿Cual es el patron de tonos y semitonos de la escala MAYOR?',opts:['T-T-ST-T-T-T-ST','T-ST-T-T-ST-T-T','T-T-T-ST-T-T-ST','ST-T-T-T-T-ST-T'],ans:0},
+  {q:'¿Entre que notas naturales hay un SEMITONO de distancia?',opts:['Do-Re y Fa-Sol','Mi-Fa y Si-Do','Re-Mi y Sol-La','La-Si y Do-Re'],ans:1},
+  {q:'¿Que funcion armonica tiene el V grado?',opts:['Tonica','Subdominante','Dominante','Sustituta'],ans:2},
+  {q:'¿Cuantos sonidos tiene una escala cromatica?',opts:['7','8','12','5'],ans:2},
+  {q:'¿Cual es la relativa menor de Do Mayor?',opts:['Re menor','La menor','Mi menor','Sol menor'],ans:1},
+  {q:'¿Que es un tritono?',opts:['3 tonos entre la 3ra y 7ma del dominante','Un intervalo de 3 notas','Una escala de 3 notas','Un acorde de 3 sonidos'],ans:0},
+  {q:'En el campo armonico MAYOR, ¿que tipo de acorde es el II grado?',opts:['Mayor con 7ma mayor','Menor con 7ma menor','Disminuido','Mayor con 7ma menor'],ans:1},
+  {q:'¿Cuantos sostenidos tiene la escala de Re Mayor?',opts:['1','2','3','4'],ans:1},
+  {q:'La escala pentatonica Mayor usa cuantos grados de la escala mayor?',opts:['4','5','6','7'],ans:1},
+  {q:'¿Que es una cadencia ROTA?',opts:['Una cadencia que no resuelve','Una cadencia que resuelve en funcion sustituta de tonica','Una cadencia incompleta','Una cadencia modal'],ans:1},
+  {q:'¿A cuantos semitonos sube un sostenido?',opts:['2','1/2','1','3'],ans:2},
+  {q:'El modo DORICO es equivalente a empezar la escala mayor desde el grado:',opts:['I','II','III','IV'],ans:1},
+  {q:'¿Que acorde es el I grado del campo armonico mayor?',opts:['Mayor con 7ma menor','Mayor con 7ma mayor','Menor con 7ma menor','Disminuido'],ans:1},
+  {q:'¿Que son las escalas relativas?',opts:['Escalas con las mismas notas, distinto punto de inicio','Escalas del mismo tipo','Escalas que suenan igual','Escalas con distancias similares'],ans:0},
+  {q:'El sustituto tritonal resuelve:',opts:['Una quinta abajo','Una quinta arriba','Medio tono abajo','Medio tono arriba'],ans:2},
+];
+var qIdx=0;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var qOrder=shuffle(QUESTIONS.slice());
+function loadQuestion(){
+  if(qIdx>=qOrder.length)qIdx=0;
+  var q=qOrder[qIdx];
+  qAnswered=false;
+  document.getElementById('quiz-q').textContent=q.q;
+  document.getElementById('quiz-result').textContent='';
+  var h='';
+  for(var i=0;i<q.opts.length;i++){
+    h+='<button class="quiz-opt" onclick="answerQuiz('+i+','+q.ans+')">'+q.opts[i]+'</button>';
+  }
+  document.getElementById('quiz-opts').innerHTML=h;
+}
+function answerQuiz(sel,ans){
+  if(qAnswered)return;
+  qAnswered=true;qTotal++;
+  var opts=document.querySelectorAll('.quiz-opt');
+  opts[ans].classList.add('correct');
+  if(sel!==ans){opts[sel].classList.add('wrong');document.getElementById('quiz-result').textContent='Incorrecto. La respuesta correcta era la opcion '+(ans+1)+'.';}
+  else{qScore++;document.getElementById('quiz-result').textContent='¡Correcto!';}
+  document.getElementById('quiz-score').textContent=qScore+'/'+qTotal;
+}
+function nextQuestion(){qIdx++;loadQuestion();}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+renderNoteBtns();
+renderScale();
+renderPiano();
+renderCircle();
+renderNoteBtns2();
+renderChords();
+renderNoteBtns3();
+renderProgs();
+loadQuestion();
+</script>
+</body>
+</html>
